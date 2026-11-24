@@ -14,7 +14,24 @@ Você constrói com IA e não sabe se o código que entrou esta semana abriu uma
 
 Guia completo (landing + passo a passo): **https://inematds.github.io/varredura-duas-ias/guia/**
 
-## Comece em três comandos
+## Como começar, sem programar
+
+Abra o Claude Code (ou o Codex) na sua pasta de trabalho e cole este pedido. A IA lê o kit, mostra o plano e só roda depois do seu sim.
+
+```text
+Leia o kit "Dupla Revisão" em https://github.com/inematds/varredura-duas-ias (o README explica tudo, inclusive a instalação).
+Depois me responda em português simples:
+1. Quais dos meus projetos mudaram nos últimos 7 dias e entrariam na revisão?
+2. Eu tenho o Codex e o Claude Code prontos para a revisão rodar?
+3. Como ficaria para rodar sozinha toda segunda de manhã?
+Não mude nada no meu código. Mostre o plano e espere eu dizer sim. Depois de rodar, me explique os itens do relatório do mais grave para o menos grave.
+```
+
+---
+
+## Instalação técnica
+
+### Comece em três comandos
 
 ```bash
 git clone https://github.com/inematds/varredura-duas-ias ~/varredura-duas-ias
