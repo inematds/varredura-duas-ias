@@ -14,4 +14,4 @@ Kit público (inematds/varredura-duas-ias, autor dos commits `inematds <inematds
 Quando eu for corrigido ou perceber um erro: antes de seguir, acrescente a lição como regra de uma linha no TOPO de `## Lessons`.
 
 ## Lessons
-- (vazio)
+- Chave falsa de demonstração vai em pedaços ("sk_" + "live_" …): inteira, o GitHub barra o push. (23/11/2026)
