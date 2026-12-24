@@ -27,6 +27,33 @@ Después respóndeme en español sencillo:
 No cambies nada de mi código. Muéstrame el plan y espera a que te diga que sí. Después de ejecutarlo, explícame los elementos del informe, del más grave al menos grave.
 ```
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Para la revisión completa, necesitas tener Codex y Claude Code con la sesión iniciada en tu suscripción. El kit no pide clave de API: cada revisión gasta el límite de tus planes. Consulta el precio en el sitio oficial de cada uno.
+
+- **🧠 IA:** Codex y Claude leen el código nuevo de cada proyecto y señalan fallas. Cada proyecto con código nuevo gasta una llamada en cada IA.
+- **⚙️ Programa, sin IA:** Separar el código nuevo, buscar errores conocidos, cruzar las respuestas, armar el informe y programar la ejecución semanal.
+
+## Qué incluye el kit
+
+Este kit te ayuda a descubrir fallas de seguridad en el código que entró en los últimos días y a saber cuáles mirar primero, con la opinión de dos IA. Para eso, recibes lo siguiente:
+
+**Qué hace el programa**
+
+- **[Recolector del código nuevo](varredura.py)**: encuentra los proyectos que cambiaron en los últimos días y separa solo el código que entró, hasta un límite de tamaño.
+- **[Comprobación sin IA](varredura.py)**: busca señales conocidas de peligro en las líneas nuevas, como una contraseña escrita en el código o un programa abierto a la red.
+- **[Revisión por dos IA](varredura.py)**: entrega el mismo fragmento a Codex y a Claude, con la misma petición, sin que una vea la respuesta de la otra.
+- **[Cruce de las respuestas](varredura.py)**: reúne lo que ambas señalaron en el mismo archivo, en líneas cercanas, y lo marca como confianza alta.
+- **[Informe por prioridad](varredura.py)**: muestra en cada proyecto primero lo que ambas IA encontraron, con el lugar del problema y la sugerencia de corrección.
+- **[Aviso de hallazgo grave](varredura.py)**: ejecuta un comando tuyo, si lo configuras, cuando ambas IA o la comprobación sin IA encuentran algo grave.
+
+**Qué viene incluido**
+
+- **[Programación semanal](systemd)**: ejecuta la revisión cada lunes, a las 7:30, en una computadora con Linux, después de que ajustas las carpetas y la activas.
+- **[Tienda de demostración](exemplos/gerar-demo.sh)**: crea una tienda de prueba con fallas puestas a propósito y ejecuta la revisión en ella, sin tocar tus proyectos.
+- **[Informe de ejemplo](exemplos/demo/relatorio.md)**: muestra el resultado en la tienda de prueba: ambas IA encontraron las 6 fallas puestas a propósito.
+- **[Pruebas del programa](testes/test_varredura.py)**: comprueba, sin gastar IA, si la búsqueda de señales, el filtro de archivos y el cruce funcionan.
+
 ---
 
 ## Instalación técnica

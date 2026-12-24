@@ -149,7 +149,7 @@
   .tbl th{font-family:Sora;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
   .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
   @media(max-width:600px){.tbl thead{display:none} .tbl tr{display:block;border-bottom:1px solid var(--line);padding:6px 0} .tbl tr:last-child{border-bottom:none} .tbl td{display:block;border:none;padding:4px 14px}}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -191,7 +191,7 @@
 
 <main>
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">Em uma frase</span>
+  <span class="kicker chip">Para que serve este kit</span>
   <p><strong>A Dupla Revisão pega só o que mudou no seu código nos últimos dias</strong> e entrega para duas IAs de empresas diferentes, o Codex (da OpenAI) e o Claude (da Anthropic), cada uma sem ver a resposta da outra. O que <strong>as duas</strong> acharem no mesmo lugar vai para o topo do relatório, porque é quase certo que é problema. Antes delas, uma conferência simples procura erros conhecidos, como senha escrita no código. Serve para quem cria sites, apps e automações com IA e quer dormir tranquilo. É grátis, só lê, não muda nada e pode rodar sozinha toda semana.</p>
   <figure style="margin:22px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Dupla Revisão: o problema, no seu dia, duas IAs, o que as duas acham, a prova, grátis no inema.club" loading="lazy" style="width:100%;display:block"></figure>
 </div></section>
@@ -247,6 +247,55 @@
     <div class="card"><h3>🤝 4. O que as duas acharam sobe</h3><p>Se as duas apontam o mesmo arquivo, perto da mesma linha, o item vai para o topo como <strong>confiança alta</strong>. O que só uma achou fica logo abaixo, para você olhar.</p></div>
   </div>
   <div class="card" style="margin-top:16px"><h3>⚠️ O que a revisão não promete</h3><p>Não substitui um especialista quando o sistema guarda dinheiro ou dado sensível: nesses casos, uma ou duas horas com alguém de segurança valem o preço. Não olha o seu computador nem o servidor (para a máquina existe o <a href="https://inematds.github.io/corrija-antes/guia/" target="_blank" rel="noopener">Corrija Antes</a>). E não corrige sozinha: aponta, e você decide.</p></div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Quanto custa</span>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são gratuitos. Para a revisão completa, você precisa ter o Codex e o Claude Code logados na sua assinatura. O kit não pede chave de API: cada revisão gasta o limite dos seus planos. Confira o preço no site oficial de cada um.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>O Codex e o Claude leem o código novo de cada projeto e apontam falhas. Cada projeto com código novo gasta uma chamada em cada IA.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>Separar o código novo, procurar erros conhecidos, cruzar as respostas, montar o relatório e agendar a rodada semanal.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Colar o pedido pronto para a IA ler o kit e mostrar o plano</td><td data-l="Quem faz">🧠 Claude Code ou Codex</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Separar o código novo e procurar erros conhecidos</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Primeira revisão do código novo</td><td data-l="Quem faz">🧠 Codex</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>VARREDURA_CODEX_MODELO</code></td></tr>
+<tr><td data-l="Etapa">Segunda revisão, sem ver a primeira</td><td data-l="Quem faz">🧠 Claude</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>VARREDURA_CLAUDE_MODELO</code></td></tr>
+<tr><td data-l="Etapa">Cruzar as respostas e montar o relatório</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Ler o relatório e decidir o que corrigir</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Agendar a revisão toda semana, se quiser</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada para agendar; cada rodada usa o limite do seu plano</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+</table></div>
+<p class="cu-n">As duas variáveis são lidas em <code>varredura.py</code>; gasta mais quem revisa muitos projetos ou muito código novo, e dá para limitar com <code>--max-repos</code>, <code>--teto</code> ou uma IA só em <code>--ias</code>.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">O que vem no kit</span>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para você descobrir falhas de segurança no código que entrou nos últimos dias e saber quais olhar primeiro, com a opinião de duas IAs. Para isso, você recebe tudo o que está na lista abaixo. É grátis e fica numa pasta só; precisa de Python, git e das suas assinaturas do Codex e do Claude.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que o programa faz</h3>
+<ul class="lista sim">
+<li><div><strong>Coletor do código novo</strong><span>acha os projetos que mudaram nos últimos dias e separa só o código que entrou, até um limite de tamanho.</span></div></li>
+<li><div><strong>Conferência sem IA</strong><span>procura sinais conhecidos de perigo nas linhas novas, como senha escrita no código ou programa aberto para a rede.</span></div></li>
+<li><div><strong>Revisão por duas IAs</strong><span>entrega o mesmo trecho ao Codex e ao Claude, com o mesmo pedido, sem um ver a resposta do outro.</span></div></li>
+<li><div><strong>Cruzamento das respostas</strong><span>junta o que as duas apontaram no mesmo arquivo, em linhas próximas, e marca como confiança alta.</span></div></li>
+<li><div><strong>Relatório por prioridade</strong><span>mostra em cada projeto primeiro o que as duas IAs acharam, com o lugar do problema e a sugestão de correção.</span></div></li>
+<li><div><strong>Aviso de achado grave</strong><span>chama um comando seu, se você configurar, quando as duas IAs ou a conferência sem IA acham algo grave.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Agendamento semanal</strong><span>roda a revisão toda segunda, às 7h30, em computador Linux, depois que você ajusta as pastas e ativa.</span></div></li>
+<li><div><strong>Loja de demonstração</strong><span>cria uma loja de teste com falhas colocadas de propósito e roda a revisão nela, sem tocar nos seus projetos.</span></div></li>
+<li><div><strong>Relatório de exemplo</strong><span>mostra o resultado na loja de teste: as duas IAs acharam as 6 falhas colocadas de propósito.</span></div></li>
+<li><div><strong>Testes do programa</strong><span>confere, sem gastar IA, se a busca de sinais, o filtro de arquivos e o cruzamento funcionam.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="comecar"><div class="wrap">

@@ -27,6 +27,33 @@ Then answer me in simple English:
 Don’t change any of my code. Show me the plan and wait for me to say yes. After running it, explain the report items from most severe to least severe.
 ```
 
+## How much it costs
+
+The guide and the kit are free. For the full review, you need to have Codex and Claude Code logged in to your subscription. The kit doesn't ask for an API key: each review uses up your plans' limits. Check the price on each one's official website.
+
+- **🧠 AI:** Codex and Claude read the new code in each project and point out flaws. Each project with new code uses one call on each AI.
+- **⚙️ Software, no AI:** Separating the new code, looking for known mistakes, cross-checking the responses, putting together the report, and scheduling the weekly run.
+
+## What’s in the kit
+
+This kit helps you find security flaws in the code that came in over the past few days and know which ones to look at first, with the opinion of two AIs. Here’s what you get:
+
+**What the program does**
+
+- **[New code collector](varredura.py)**: finds the projects that changed over the past few days and pulls out only the code that came in, up to a size limit.
+- **[Check without AI](varredura.py)**: looks for known danger signs in the new lines, like a password written in the code or a program open to the network.
+- **[Review by two AIs](varredura.py)**: hands the same snippet to Codex and Claude, with the same request, without either seeing the other’s response.
+- **[Cross-checking the responses](varredura.py)**: groups what both flagged in the same file, on nearby lines, and marks it as high confidence.
+- **[Report by priority](varredura.py)**: shows, for each project, what both AIs found first, with the location of the problem and the suggested fix.
+- **[Serious finding alert](varredura.py)**: calls a command of yours, if you set it up, when both AIs or the check without AI find something serious.
+
+**What’s included**
+
+- **[Weekly schedule](systemd)**: runs the review every Monday at 7:30 a.m. on a Linux computer, after you adjust the folders and turn it on.
+- **[Demo store](exemplos/gerar-demo.sh)**: creates a test store with flaws planted on purpose and runs the review on it, without touching your projects.
+- **[Sample report](exemplos/demo/relatorio.md)**: shows the result on the test store: both AIs found all 6 flaws planted on purpose.
+- **[Program tests](testes/test_varredura.py)**: check, without using any AI, whether the sign search, the file filter, and the cross-checking work.
+
 ---
 
 ## Technical installation

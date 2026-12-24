@@ -27,6 +27,33 @@ Depois me responda em português simples:
 Não mude nada no meu código. Mostre o plano e espere eu dizer sim. Depois de rodar, me explique os itens do relatório do mais grave para o menos grave.
 ```
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Para a revisão completa, você precisa ter o Codex e o Claude Code logados na sua assinatura. O kit não pede chave de API: cada revisão gasta o limite dos seus planos. Confira o preço no site oficial de cada um.
+
+- **🧠 IA:** O Codex e o Claude leem o código novo de cada projeto e apontam falhas. Cada projeto com código novo gasta uma chamada em cada IA.
+- **⚙️ Programa, sem IA:** Separar o código novo, procurar erros conhecidos, cruzar as respostas, montar o relatório e agendar a rodada semanal.
+
+## O que vem no kit
+
+Este kit serve para você descobrir falhas de segurança no código que entrou nos últimos dias e saber quais olhar primeiro, com a opinião de duas IAs. Para isso, você recebe:
+
+**O que o programa faz**
+
+- **[Coletor do código novo](varredura.py)**: acha os projetos que mudaram nos últimos dias e separa só o código que entrou, até um limite de tamanho.
+- **[Conferência sem IA](varredura.py)**: procura sinais conhecidos de perigo nas linhas novas, como senha escrita no código ou programa aberto para a rede.
+- **[Revisão por duas IAs](varredura.py)**: entrega o mesmo trecho ao Codex e ao Claude, com o mesmo pedido, sem um ver a resposta do outro.
+- **[Cruzamento das respostas](varredura.py)**: junta o que as duas apontaram no mesmo arquivo, em linhas próximas, e marca como confiança alta.
+- **[Relatório por prioridade](varredura.py)**: mostra em cada projeto primeiro o que as duas IAs acharam, com o lugar do problema e a sugestão de correção.
+- **[Aviso de achado grave](varredura.py)**: chama um comando seu, se você configurar, quando as duas IAs ou a conferência sem IA acham algo grave.
+
+**O que vem junto**
+
+- **[Agendamento semanal](systemd)**: roda a revisão toda segunda, às 7h30, em computador Linux, depois que você ajusta as pastas e ativa.
+- **[Loja de demonstração](exemplos/gerar-demo.sh)**: cria uma loja de teste com falhas colocadas de propósito e roda a revisão nela, sem tocar nos seus projetos.
+- **[Relatório de exemplo](exemplos/demo/relatorio.md)**: mostra o resultado na loja de teste: as duas IAs acharam as 6 falhas colocadas de propósito.
+- **[Testes do programa](testes/test_varredura.py)**: confere, sem gastar IA, se a busca de sinais, o filtro de arquivos e o cruzamento funcionam.
+
 ---
 
 ## Instalação técnica
